@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'
 import { isIOS, isStandalone, isTouch, useStored } from '@/store'
@@ -12,8 +13,9 @@ if (typeof window !== 'undefined') {
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pending = e as BeforeInstallPromptEvent; window.dispatchEvent(new Event('mp-installable')) })
 }
 
-/* Android and desktop Chrome get the real prompt; iPhone and iPad get the Share sheet steps. A well on paper-2, no shadow. */
-export function InstallCard() {
+/* A toast over the Meals tab: Android and desktop Chrome get the real prompt, iPhone and iPad get the Share sheet steps.
+   The X dismisses it for good (mp-install-later). It floats, so it is the one surface that carries a shadow. */
+export function InstallToast() {
   const [later, setLater] = useStored<boolean>('mp-install-later', false)
   const [installable, setInstallable] = useState(!!pending)
   const [installed, setInstalled] = useState(isStandalone())
@@ -39,14 +41,20 @@ export function InstallCard() {
   }
 
   return (
-    <section aria-labelledby="h-install" className="space-y-4 rounded-card border border-rule bg-paper-2 p-4 sm:p-5">
-      <div className="space-y-1">
-        <h2 id="h-install">{phone ? 'Keep it on your phone' : 'Keep it on this computer'}</h2>
-        <p className="text-sm text-ink-2">
-          {phone ? 'Add the app to your home screen. It opens full screen and works in the store with no connection.' : 'Install the app. It opens in its own window and works with no connection.'}
-        </p>
+    <section
+      aria-labelledby="h-install"
+      className="fixed inset-x-4 bottom-[calc(3.5rem+1rem+env(safe-area-inset-bottom))] z-(--z-toast) rounded-card border border-rule bg-paper p-4 shadow-card motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-(--dur-short) sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-96"
+    >
+      <div className="flex items-start gap-3">
+        <div className="min-w-0 flex-1 space-y-1">
+          <h2 id="h-install">{phone ? 'Keep it on your phone' : 'Keep it on this computer'}</h2>
+          <p className="text-sm text-ink-2">
+            {phone ? 'Add the app to your home screen. It opens full screen and works in the store with no connection.' : 'Install the app. It opens in its own window and works with no connection.'}
+          </p>
+        </div>
+        <Button variant="ghost" size="icon" className="-mt-2 -mr-2 shrink-0" aria-label="Not now" onClick={() => setLater(true)}><X /></Button>
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="mt-3">
         {installable ? (
           <Button onClick={install}>{phone ? 'Add to home screen' : 'Install the app'}</Button>
         ) : (
@@ -68,7 +76,6 @@ export function InstallCard() {
             </DrawerContent>
           </Drawer>
         )}
-        <Button variant="ghost" onClick={() => setLater(true)}>Not now</Button>
       </div>
     </section>
   )

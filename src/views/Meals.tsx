@@ -1,6 +1,6 @@
 import { ChevronRight } from 'lucide-react'
 import { DAYS } from '@/data'
-import { InstallCard } from '@/components/InstallCard'
+import { InstallToast } from '@/components/InstallToast'
 
 /* the week as a ruled list: one row a day, the day's numeral set large, the whole row opens the Cook screen */
 export function Meals({ count }: { count: number }) {
@@ -33,7 +33,7 @@ export function Meals({ count }: { count: number }) {
           </li>
         ))}
       </ol>
-      <InstallCard />
+      <InstallToast />
     </section>
   )
 }

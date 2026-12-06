@@ -1,0 +1,78 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: Ink (deal 3/3, seed home-cook-weekly-meal-prep-f6a0·39ffdd30·2026-12-06·r0) · redesign: full
+ * nav: top bar, a wordmark and four line tabs; a bottom tab bar under 40rem · signature: the ruled shopping list, a tick on every row and the count in the basket set large · states: ticked and unticked rows, offline, saved, storage blocked, copied, install prompt and its dismissal · ink: paper
+ * axes: light/grotesk-sans/chromatic-green · posture: restrained · contrast: pass · finish-review: subagent · 8 findings · 6 resolved 1 partial 1 nothing owed · gap: none · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S, a ruled list could be any checklist; led the Cook screen with the batch split and the numbered method, this app's own objects */
+/* Hallmark · waive 22 · ink and greys at zero chroma · a shopping list taped to the fridge is printed in plain black */
+/* Hallmark · reworded "Meal prep for the week" to "Meal prep" and "This week's meals" to "This week" · the top bar carries the name once as a wordmark, the screen head carries the week; "All 5 days" to "All five days" · a count under ten is a word in the desk voice */
+/* Hallmark · reworded "Who's eating" to "Who’s eating" · F1 names the straight quote */
+/* Hallmark · dropped "1,750 kcal" from the top bar and "5 days" from the Shop lede · 63 and 69 name them; the calories stand once on the People and Cook screens, the five days are a word in the desk voice */
+/* Hallmark · dismissed F18 · shadcn names its parts data-slot; the tabs, label, checkbox and progress here are controls, not picture slots */
+/* Hallmark · dropped "Day 1 · Mexican" and "Julian · 1,750 kcal" as joined strings · 63 names them; the day, the dish and the calories now stand in their own columns */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/epilogue";
+@import "@fontsource/ibm-plex-mono/400.css";
+
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+/* shadcn's variables point at the Ink tokens; its accent and muted utilities are left out so Hallmark's --color-accent and --color-muted keep their meaning */
+@theme inline {
+    --font-heading: var(--font-display);
+    --font-sans: var(--font-body);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: var(--color-paper);
+    --foreground: var(--color-ink);
+    --card: var(--color-paper-2);
+    --card-foreground: var(--color-ink);
+    --popover: var(--color-paper);
+    --popover-foreground: var(--color-ink);
+    --primary: var(--color-ink);
+    --primary-foreground: var(--color-paper);
+    --secondary: var(--color-paper-2);
+    --secondary-foreground: var(--color-ink-2);
+    --muted: var(--color-paper-2);
+    --muted-foreground: var(--color-muted);
+    --accent: var(--color-paper-3);
+    --accent-foreground: var(--color-ink);
+    --destructive: var(--color-error);
+    --border: var(--color-rule);
+    --input: var(--color-muted);
+    --ring: var(--color-focus);
+    --radius: 10px;
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
+  body { overscroll-behavior-y: none; }
+}

@@ -1,0 +1,31 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "ink",
+  "axes": "light/grotesk-sans/chromatic-green",
+  "hero": "none (app screens)",
+  "nav": "top bar, a wordmark and four line tabs; a bottom tab bar under 40rem",
+  "footer": "none",
+  "imagery": "none; the product is its own lists and figures",
+  "photos": [],
+  "entry": "the ruled list of the week, the day numerals set large",
+  "fingerprint": "ruled lists on a 1px ink rule, basil as the one state colour, Epilogue 700 figures, IBM Plex Mono on the amounts column",
+  "sections": [
+   "Meals: the week as a ruled list of five link rows",
+   "Shop: the count in the basket set large, then ruled lists by store section with a tick on every row",
+   "Cook: the day switcher, the dish, three figures on a well, the scaled ingredients, the split by calories, the method as numbered stages",
+   "People: ruled rows of two fields, then the daily shares table"
+  ],
+  "signature": "the ruled shopping list, a tick on every row and the count in the basket set large",
+  "waived": [
+   "22"
+  ],
+  "prompt": "a home cook's weekly meal-prep app: five low-oxalate dinners, a shopping list to tick off in the store, one batch split by each person's calories",
+  "seed": "home-cook-weekly-meal-prep-f6a0·39ffdd30·2026-12-06·r0",
+  "deal": "3/3",
+  "date": "2026-12-06"
+ }
+]

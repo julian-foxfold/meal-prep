@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1f4d3a"/>
+  <!-- bowl -->
+  <path d="M96 272h320c0 88-72 144-160 144S96 360 96 272z" fill="#ffffff"/>
+  <path d="M96 272h320" stroke="#1f4d3a" stroke-width="0"/>
+  <rect x="80" y="256" width="352" height="32" rx="16" fill="#ffffff"/>
+  <!-- leaf -->
+  <path d="M256 236c0-72 48-124 128-132-6 78-54 128-128 132z" fill="#e5482c"/>
+  <path d="M256 236c28-40 60-72 100-100" stroke="#1f4d3a" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <!-- stand -->
+  <rect x="208" y="416" width="96" height="24" rx="12" fill="#ffffff"/>
+</svg>

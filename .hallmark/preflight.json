@@ -1,0 +1,14 @@
+{
+  "scanned": "2026-12-06",
+  "findings": {
+    "fonts": "Geist Variable via @fontsource-variable/geist (src/index.css L4, --font-sans L9); no display face",
+    "palette": "shadcn neutral OKLCH custom properties, basil --primary oklch(0.38 0.07 160) light / oklch(0.78 0.12 160) dark (src/index.css :root L52, .dark L87); header band hard-coded #1f4d3a in App.tsx L32",
+    "motion": "none beyond tw-animate-css and the kit's transition-all; no motion library",
+    "spacing": "Tailwind v4 default scale; shadcn --radius 0.625rem (src/index.css L75)",
+    "framework": "Vite 8 + React 19 + TypeScript, Tailwind v4, shadcn/ui radix-nova, vite-plugin-pwa; hash-routed single page with four app screens"
+  },
+  "product": "runs with npm run preview on http://localhost:4173 (#meals, #shop, #day-1..5, #people); captured in .hallmark/before",
+  "signals": { "design_md": false, "brand_spec": false, "inspo_mcp": false, "together_api_key": false },
+  "preserve": ["Geist", "the basil green as the one accent (moved into the token block)", "shadcn component wiring, hash routes, localStorage keys, PWA setup"],
+  "introduce": ["a dealt theme's palette, surfaces and type scale through tokens.css and base.css", "the Floor: no colour literals, named transitions, focus at 3:1, reduced-motion", "a recomposed screen per view with loading, empty and error states where the app has logic"]
+}

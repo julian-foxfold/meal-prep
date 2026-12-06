@@ -1,0 +1,21 @@
+render tier: 5 screenshots in /Users/julian/Documents/meal-prep/.hallmark/shots (1280x800, 1440x900, 1920x1080 folds; 1440 and 375 full pages)
+.hallmark/before.json
+  FAIL kept :1 handlers the page had before and no longer has: onCheckedChange={v => tick(a.item, v === true)} | fix: Restore each one, or record it in the stamp: /* Hallmark · dropped <item>, <item> · <the reason> */
+  WARN kept :1 figures gone or reworded since the before record: 1,750, 5days | fix: Restore it, or record it in the stamp: /* Hallmark · reworded "<old>" to "<new>" · <the gate that named it> */ or dropped <item> · <the reason>
+  WARN kept :1 not compared, because this run did not render them: http://localhost:4173/#meals, http://localhost:4173/#day-1, http://localhost:4173/#people | fix: Render the same pages or URLs the before record holds
+src/tokens.css
+  WAIVED 22 :23 zero-chroma oklch(16% 0 0) (--color-ink on @theme)
+  WAIVED 22 :24 zero-chroma oklch(28% 0 0) (--color-ink-2 on @theme)
+  WAIVED 22 :25 zero-chroma oklch(44% 0 0) (--color-muted on @theme)
+  WAIVED 22 :83 zero-chroma oklch(96% 0 0) (--color-ink on [data-mode="dark"])
+  WAIVED 22 :84 zero-chroma oklch(84% 0 0) (--color-ink-2 on [data-mode="dark"])
+  WAIVED 22 :85 zero-chroma oklch(70% 0 0) (--color-muted on [data-mode="dark"])
+  WAIVED 22 :103 zero-chroma oklch(96% 0 0) (--color-ink on :root:not([data-mode]))
+  WAIVED 22 :104 zero-chroma oklch(84% 0 0) (--color-ink-2 on :root:not([data-mode]))
+  WAIVED 22 :105 zero-chroma oklch(70% 0 0) (--color-muted on :root:not([data-mode]))
+http://localhost:4173/#shop
+  DISMISSED F18 :1 [375px] slot "tabs" renders at 0 x 0px on a phone
+  DISMISSED F18 :1 [1440px] slot "checkbox" renders at 20 x 20px
+sloplint: 1 FAIL, 2 WARN, 9 WAIVED, 2 DISMISSED across 21 file(s) and 1 URL(s).
+kept: links 3/3, fields 1/1, handlers 9/10, headings 1/2 (1 dropped on record), figures 19/21; before 45 FAIL, 54 REFLEX, now 1 FAIL, 0 REFLEX
+compare: .hallmark/compare.html shows before and after side by side

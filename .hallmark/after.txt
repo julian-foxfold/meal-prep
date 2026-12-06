@@ -1,0 +1,27 @@
+render tier: 20 screenshots in /Users/julian/Documents/meal-prep/.hallmark/shots (1280x800, 1440x900, 1920x1080 folds; 1440 and 375 full pages)
+.hallmark/before.json
+  WARN kept :1 figures gone or reworded since the before record: 1,750, 5days | fix: Restore it, or record it in the stamp: /* Hallmark · reworded "<old>" to "<new>" · <the gate that named it> */ or dropped <item> · <the reason>
+src/tokens.css
+  WAIVED 22 :23 zero-chroma oklch(16% 0 0) (--color-ink on @theme)
+  WAIVED 22 :24 zero-chroma oklch(28% 0 0) (--color-ink-2 on @theme)
+  WAIVED 22 :25 zero-chroma oklch(44% 0 0) (--color-muted on @theme)
+  WAIVED 22 :83 zero-chroma oklch(96% 0 0) (--color-ink on [data-mode="dark"])
+  WAIVED 22 :84 zero-chroma oklch(84% 0 0) (--color-ink-2 on [data-mode="dark"])
+  WAIVED 22 :85 zero-chroma oklch(70% 0 0) (--color-muted on [data-mode="dark"])
+  WAIVED 22 :103 zero-chroma oklch(96% 0 0) (--color-ink on :root:not([data-mode]))
+  WAIVED 22 :104 zero-chroma oklch(84% 0 0) (--color-ink-2 on :root:not([data-mode]))
+  WAIVED 22 :105 zero-chroma oklch(70% 0 0) (--color-muted on :root:not([data-mode]))
+http://localhost:4173/#day-1
+  DISMISSED F18 :1 [375px] slot "tabs" renders at 0 x 0px on a phone
+  DISMISSED F18 :1 [1440px] slot "progress" renders at 347 x 6px
+http://localhost:4173/#meals
+  DISMISSED F18 :1 [375px] slot "tabs" renders at 0 x 0px on a phone
+http://localhost:4173/#people
+  DISMISSED F18 :1 [375px] slot "tabs" renders at 0 x 0px on a phone
+  DISMISSED F18 :1 [1440px] slot "label" renders at 664 x 14px
+http://localhost:4173/#shop
+  DISMISSED F18 :1 [375px] slot "tabs" renders at 0 x 0px on a phone
+  DISMISSED F18 :1 [1440px] slot "checkbox" renders at 20 x 20px
+sloplint: 0 FAIL, 1 WARN, 9 WAIVED, 7 DISMISSED across 21 file(s) and 4 URL(s).
+kept: links 8/8, fields 2/2, handlers 10/10, headings 3/6 (3 dropped on record), figures 36/38; before 45 FAIL, 54 REFLEX, now 0 FAIL, 0 REFLEX
+compare: .hallmark/compare.html shows before and after side by side

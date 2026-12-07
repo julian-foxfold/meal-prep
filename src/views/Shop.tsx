@@ -8,9 +8,9 @@ import { isTouch, useStored } from '@/store'
 import { cn } from '@/lib/utils'
 
 /* the signature: a ruled list by store section, a tick on every row, the count in the basket set large */
-export function Shop({ count, factor }: { count: number; factor: (d: Day) => number }) {
+export function Shop({ count, week, factor }: { count: number; week: Day[]; factor: (d: Day) => number }) {
   const [ticks, setTicks, ok] = useStored<Record<string, 1>>('mp-ticks', {})
-  const groups = useMemo(() => shopRows(factor), [factor])
+  const groups = useMemo(() => shopRows(week, factor), [week, factor])
   const canShare = typeof navigator.share === 'function' && isTouch()
   const [copied, setCopied] = useState<string | null>(null)
   const all = groups.reduce((n, g) => n + g.rows.length, 0)
@@ -31,7 +31,7 @@ export function Shop({ count, factor }: { count: number; factor: (d: Day) => num
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-2">
           <h1 id="h-shop">Shopping list</h1>
-          <p className="lead text-ink-2">All five days for {count > 1 ? `${count} people` : 'one person'}. Tick things off as you go; ticks stay on this phone.</p>
+          <p className="lead text-ink-2">{week.length === 1 ? 'One day' : `All ${week.length} days`} for {count > 1 ? `${count} people` : 'one person'}. Tick things off as you go; ticks stay on this phone.</p>
         </div>
         <div className="flex w-full gap-2 sm:w-auto">
           <Button variant="outline" className="flex-1 sm:flex-none" disabled={!got} onClick={() => setTicks({})}>Untick all</Button>

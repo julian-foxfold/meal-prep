@@ -1,20 +1,20 @@
 import { Progress } from '@/components/ui/progress'
-import { CATS, DAYS, amount } from '@/data'
+import { CATS, amount, type Day } from '@/data'
 import type { Person } from '@/store'
 import { cn } from '@/lib/utils'
 
 const nice = (x: number) => (Math.round(x * 2) / 2).toString().replace('.5', '½').replace(/^0½/, '½')
 
 /* one day: the dish, the batch in figures, the scaled ingredients, the split by calories, the method as numbered stages */
-export function Cook({ day, people, total }: { day: number; people: Person[]; total: number }) {
-  const d = DAYS[day]
+export function Cook({ day, week, people, total }: { day: number; week: Day[]; people: Person[]; total: number }) {
+  const d = week[day]
   const f = total / d.kcal
   return (
     <section aria-labelledby="h-cook" className="space-y-8">
       <nav aria-label="Days" className="flex flex-wrap gap-2">
-        {DAYS.map((x, j) => (
+        {week.map((x, j) => (
           <a
-            key={x.dish}
+            key={j}
             href={`#day-${j + 1}`}
             aria-current={j === day ? 'page' : undefined}
             className={cn(

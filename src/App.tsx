@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { useHash, useOnline, usePeople } from '@/store'
+import { useHash, useOnline, usePeople, usePlan } from '@/store'
 import { Meals } from '@/views/Meals'
 import { Shop } from '@/views/Shop'
 import { Cook } from '@/views/Cook'
@@ -18,9 +18,12 @@ export default function App() {
   const hash = useHash() || 'meals'
   const online = useOnline()
   const { people, setPeople, total, factor, ok } = usePeople()
-  const dayMatch = hash.match(/^day-([1-5])$/)
+  const planState = usePlan()
+  const { week } = planState
+  const dayMatch = hash.match(/^day-([1-7])$/)
   const view = dayMatch ? 'cook' : (['meals', 'shop', 'people'].includes(hash) ? hash : 'meals')
-  const day = dayMatch ? +dayMatch[1] - 1 : 0
+  /* a bookmark past the plan (day 5 of a 3-day plan) opens day 1 */
+  const day = dayMatch && +dayMatch[1] <= week.length ? +dayMatch[1] - 1 : 0
 
   useEffect(() => {
     if (matchMedia('(max-width: 639px)').matches) window.scrollTo(0, 0)
@@ -53,10 +56,10 @@ export default function App() {
         </div>
       </header>
       <main id="top" className="mx-auto max-w-4xl px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-16">
-        {view === 'meals' && <Meals count={people.length} />}
-        {view === 'shop' && <Shop count={people.length} factor={factor} />}
-        {view === 'cook' && <Cook day={day} people={people} total={total} />}
-        {view === 'people' && <People people={people} setPeople={setPeople} total={total} ok={ok} />}
+        {view === 'meals' && <Meals {...planState} />}
+        {view === 'shop' && <Shop count={people.length} week={week} factor={factor} />}
+        {view === 'cook' && <Cook day={day} week={week} people={people} total={total} />}
+        {view === 'people' && <People people={people} setPeople={setPeople} total={total} ok={ok} week={week} />}
       </main>
     </>
   )

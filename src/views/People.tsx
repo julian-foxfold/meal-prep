@@ -4,15 +4,16 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { DAYS } from '@/data'
+import type { Day } from '@/data'
 import type { Person } from '@/store'
 
 /* the people as ruled rows of two fields, then each person's share of every day in a table */
-export function People({ people, setPeople, total, ok }: {
+export function People({ people, setPeople, total, ok, week }: {
   people: Person[]
   setPeople: (v: Person[] | ((prev: Person[]) => Person[])) => void
   total: number
   ok: boolean
+  week: Day[]
 }) {
   const [status, setStatus] = useState('')
   const first = useRef(true)
@@ -76,8 +77,8 @@ export function People({ people, setPeople, total, ok }: {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {DAYS.map((d, i) => (
-              <TableRow key={d.dish}>
+            {week.map((d, i) => (
+              <TableRow key={i}>
                 <TableCell className="px-0">
                   <span className="block font-semibold text-ink">Day {i + 1}</span>
                   <span className="block text-sm text-muted">{d.cuisine}</span>
